@@ -12,10 +12,10 @@
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="#accueil">
                 <i class="fas fa-trophy"></i> RAJA STORE
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" aria-label="Afficher la navigation" aria-controls="navbarNav" aria-expanded="false" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -25,10 +25,10 @@
                     <li class="nav-item"><a class="nav-link" href="#categories">Catégories</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                     <li class="nav-item">
-                        <a class="nav-link position-relative" href="#panier">
+                        <button class="nav-link position-relative cart-trigger" id="open-cart" type="button" aria-label="Ouvrir le panier">
                             <i class="fas fa-shopping-cart"></i>
-                            <span class="cart-badge">3</span>
-                        </a>
+                            <span class="cart-badge" aria-live="polite">0</span>
+                        </button>
                     </li>
                 </ul>
             </div>
@@ -40,9 +40,9 @@
         <div class="container">
             <h1><i class="fas fa-shield-alt"></i> RAJA ATHLETIC CLUB</h1>
             <p>Collection Officielle - Supportez Votre Équipe avec Style</p>
-            <button class="btn btn-raja btn-lg">
+            <a class="btn btn-raja btn-lg" id="discover" href="#produits">
                 <i class="fas fa-shopping-bag"></i> Découvrir la Collection
-            </button>
+            </a>
         </div>
     </section>
 
@@ -52,32 +52,32 @@
             <h2 class="section-title">Nos Catégories</h2>
             <div class="row">
                 <div class="col-md-3 col-sm-6">
-                    <div class="category-box">
+                    <button type="button" class="category-box" data-filter="maillots" aria-pressed="false">
                         <i class="fas fa-tshirt"></i>
-                        <h4>Maillots</h4>
-                        <p>Officiels & Répliques</p>
-                    </div>
+                        <span class="category-title">Maillots</span>
+                        <span class="category-description">Officiels & Répliques</span>
+                    </button>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <div class="category-box">
+                    <button type="button" class="category-box" data-filter="entrainement" aria-pressed="false">
                         <i class="fas fa-running"></i>
-                        <h4>Entraînement</h4>
-                        <p>Équipement Pro</p>
-                    </div>
+                        <span class="category-title">Entraînement</span>
+                        <span class="category-description">Équipement Pro</span>
+                    </button>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <div class="category-box">
+                    <button type="button" class="category-box" data-filter="accessoires" aria-pressed="false">
                         <i class="fas fa-hat-cowboy"></i>
-                        <h4>Accessoires</h4>
-                        <p>Casquettes & Plus</p>
-                    </div>
+                        <span class="category-title">Accessoires</span>
+                        <span class="category-description">Casquettes & Plus</span>
+                    </button>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <div class="category-box">
+                    <button type="button" class="category-box" data-filter="enfants" aria-pressed="false">
                         <i class="fas fa-child"></i>
-                        <h4>Enfants</h4>
-                        <p>Collection Junior</p>
-                    </div>
+                        <span class="category-title">Enfants</span>
+                        <span class="category-description">Collection Junior</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -86,10 +86,11 @@
     <!-- Products -->
     <section class="py-5" id="produits">
         <div class="container">
-            <h2 class="section-title">Produits Vedettes</h2>
+            <h2 class="section-title">Produits vedettes</h2>
+            <div class="text-center mb-4"><button type="button" class="btn btn-outline-success" data-filter="tous">Tous les produits</button></div>
             <div class="row">
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="maillots">
                         <div class="product-img">
                             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN5xoNtAQunYxbN1xJo7hnWA-Fu2PXYKAkQg&s" alt="Maillot Domicile">
                             <span class="product-badge">NOUVEAU</span>
@@ -116,7 +117,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="maillots">
                         <div class="product-img">
                             <img src="https://bodyshark.ma/wp-content/uploads/2025/06/34_25_11zon.png" alt="Maillot Extérieur">
                             <span class="product-badge">-20%</span>
@@ -143,7 +144,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="accessoires">
                         <div class="product-img">
                             <img src="https://image.spreadshirtmedia.net/image-server/v1/products/T15A14PA5514PT32X16Y0D185467926W4672H4916/views/1,width=550,height=550,appearanceId=14,backgroundColor=F2F2F2,modelId=11591,crop=list/raja-casablanca-casquette-baseball.jpg" alt="Casquette">
                         </div>
@@ -169,7 +170,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="accessoires">
                         <div class="product-img">
                             <img src="https://ih1.redbubble.net/image.1283102428.1732/ur,socks_female_back_medium,tall_portrait,750x1000-bg,f8f8f8.4.jpg" alt="Chaussettes">
                             <span class="product-badge">POPULAIRE</span>
@@ -198,7 +199,7 @@
 
             <div class="row">
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="entrainement">
                         <div class="product-img">
                             <img src="https://www.hoojan.com/media/catalog/product/cache/1/image/600x600/9df78eab33525d08d6e5fb8d27136e95/s/u/survetement_bleu_pour_homme_salcito_edition_club_raja_1.jpg" alt="Survêtement">
                         </div>
@@ -224,7 +225,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="accessoires">
                         <div class="product-img">
                             <img src="https://ih1.redbubble.net/image.1883746617.2903/ur,backpack_front,square,600x600.jpg" alt="Sac de Sport">
                         </div>
@@ -250,7 +251,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="enfants">
                         <div class="product-img">
                             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXgpCXRhRohqRbi2x_k-YfkTzKB-TtYq1iXQ&s" alt="Maillot Enfant">
                             <span class="product-badge">JUNIOR</span>
@@ -277,7 +278,7 @@
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="card product-card">
+                    <div class="card product-card" data-category="accessoires">
                         <div class="product-img">
                             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToERTyJgjXLzWUfo_mtsxM5Yzo8ru052tYtQ&s" alt="Écharpe">
                         </div>
@@ -305,6 +306,15 @@
         </div>
     </section>
 
+    <dialog id="panier" aria-labelledby="cart-title">
+        <div class="cart-header">
+            <h2 id="cart-title">Votre panier</h2>
+            <button type="button" class="btn btn-outline-secondary" id="close-cart">Fermer</button>
+        </div>
+        <ul id="cart-items" class="cart-items"></ul>
+        <p class="cart-total">Total : <strong id="cart-total">0 MAD</strong></p>
+    </dialog>
+
     <!-- Footer -->
     <footer class="footer" id="contact">
         <div class="container">
@@ -312,35 +322,18 @@
                 <div class="col-md-4">
                     <h5><i class="fas fa-trophy"></i> RAJA STORE</h5>
                     <p>Votre destination officielle pour tous les produits du Raja Athletic Club. Soutenez votre équipe avec fierté!</p>
-                    <div class="social-icons mt-3">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
+
                 </div>
-                <div class="col-md-2">
-                    <h5>Boutique</h5>
+                <div class="col-md-4">
+                    <h5>Catalogue</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#">Maillots</a></li>
-                        <li><a href="#">Entraînement</a></li>
-                        <li><a href="#">Accessoires</a></li>
-                        <li><a href="#">Promotions</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h5>Service Client</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Livraison</a></li>
-                        <li><a href="#">Retours</a></li>
-                        <li><a href="#">Guide des Tailles</a></li>
-                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#categories">Catégories</a></li>
+                        <li><a href="#produits">Tous les produits</a></li>
                     </ul>
                 </div>
                 <div class="col-md-3">
                     <h5>Contact</h5>
                     <ul class="list-unstyled">
-                        <li><i class="fas fa-phone"></i> +212 5XX-XXXXXX</li>
                         <li><i class="fas fa-envelope"></i> store@rajaclub.ma</li>
                         <li><i class="fas fa-map-marker-alt"></i> Casablanca, Maroc</li>
                     </ul>
@@ -354,59 +347,6 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Animation au scroll
-        const cards = document.querySelectorAll('.product-card, .category-box');
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '0';
-                    entry.target.style.transform = 'translateY(20px)';
-                    setTimeout(() => {
-                        entry.target.style.transition = 'all 0.6s ease';
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, 100);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        cards.forEach(card => observer.observe(card));
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Animation boutons panier
-        document.querySelectorAll('.btn-add-cart').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const originalText = this.innerHTML;
-                this.innerHTML = '<i class="fas fa-check"></i> Ajouté!';
-                this.style.background = '#FFD700';
-                this.style.color = '#006341';
-                
-                // Animation du badge panier
-                const cartBadge = document.querySelector('.cart-badge');
-                const currentCount = parseInt(cartBadge.textContent);
-                cartBadge.textContent = currentCount + 1;
-                cartBadge.style.animation = 'pulse 0.3s ease';
-                
-                setTimeout(() => {
-                    this.innerHTML = originalText;
-                    this.style.background = '';
-                    this.style.color = '';
-                    cartBadge.style.animation = '';
-                }, 2000);
-            });
-        });
-    </script>
+    <script src="store.js"></script>
 </body>
 </html>
